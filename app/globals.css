@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --bg-canvas-light: #f5f4ef;
+  --bg-canvas-dark: #111419;
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #181c23;
+  --bg-subtle-light: #eae7df;
+  --bg-subtle-dark: #20252f;
+  --bg-hover-light: #dfdbd0;
+  --bg-hover-dark: #29303d;
+  --grid-dot-light: #d5d0c4;
+  --grid-dot-dark: #2a313f;
+
+  --text-primary-light: #16191f;
+  --text-primary-dark: #eef1f6;
+  --text-secondary-light: #434a58;
+  --text-secondary-dark: #bac2d1;
+  --text-muted-light: #5a6272;
+  --text-muted-dark: #96a0b2;
+
+  --border-subtle-light: #d6d2c7;
+  --border-subtle-dark: #2c3341;
+  --border-strong-light: #8d877a;
+  --border-strong-dark: #5f6a80;
+
+  --accent-primary-light: #1d4ed8;
+  --accent-primary-dark: #60a5fa;
+  --accent-primary-ink-light: #ffffff;
+  --accent-primary-ink-dark: #0b1628;
+  --accent-soft-light: #dbeafe;
+  --accent-soft-dark: #1e3354;
+
+  --focus-ring-light: #1d4ed8;
+  --focus-ring-dark: #93c5fd;
+
+  /* Branch pigments & surface fills */
+  --branch-cobalt-light: #1d4ed8;
+  --branch-cobalt-dark: #60a5fa;
+  --branch-cobalt-soft-light: #dbeafe;
+  --branch-cobalt-soft-dark: #1c3153;
+
+  --branch-vermilion-light: #c2410c;
+  --branch-vermilion-dark: #fb923c;
+  --branch-vermilion-soft-light: #ffedd5;
+  --branch-vermilion-soft-dark: #452312;
+
+  --branch-teal-light: #0f766e;
+  --branch-teal-dark: #2dd4bf;
+  --branch-teal-soft-light: #ccfbf1;
+  --branch-teal-soft-dark: #133834;
+
+  --branch-plum-light: #7e22ce;
+  --branch-plum-dark: #c084fc;
+  --branch-plum-soft-light: #f3e8ff;
+  --branch-plum-soft-dark: #341b4e;
+
+  --branch-amber-light: #b45309;
+  --branch-amber-dark: #fbbf24;
+  --branch-amber-soft-light: #fef3c7;
+  --branch-amber-soft-dark: #422b0e;
+
+  --danger-light: #b91c1c;
+  --danger-dark: #f87171;
+  --danger-soft-light: #fee2e2;
+  --danger-soft-dark: #451a1a;
+
+  --success-light: #15803d;
+  --success-dark: #4ade80;
+  --success-soft-light: #dcfce7;
+  --success-soft-dark: #153621;
+
+  --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+  --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+  --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+  --bg-hover: light-dark(var(--bg-hover-light), var(--bg-hover-dark));
+  --grid-dot: light-dark(var(--grid-dot-light), var(--grid-dot-dark));
+
+  --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+  --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+  --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+
+  --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+  --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+
+  --accent-primary: light-dark(var(--accent-primary-light), var(--accent-primary-dark));
+  --accent-primary-ink: light-dark(var(--accent-primary-ink-light), var(--accent-primary-ink-dark));
+  --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+  --focus-ring: light-dark(var(--focus-ring-light), var(--focus-ring-dark));
+
+  --branch-cobalt: light-dark(var(--branch-cobalt-light), var(--branch-cobalt-dark));
+  --branch-cobalt-soft: light-dark(var(--branch-cobalt-soft-light), var(--branch-cobalt-soft-dark));
+  --branch-vermilion: light-dark(var(--branch-vermilion-light), var(--branch-vermilion-dark));
+  --branch-vermilion-soft: light-dark(var(--branch-vermilion-soft-light), var(--branch-vermilion-soft-dark));
+  --branch-teal: light-dark(var(--branch-teal-light), var(--branch-teal-dark));
+  --branch-teal-soft: light-dark(var(--branch-teal-soft-light), var(--branch-teal-soft-dark));
+  --branch-plum: light-dark(var(--branch-plum-light), var(--branch-plum-dark));
+  --branch-plum-soft: light-dark(var(--branch-plum-soft-light), var(--branch-plum-soft-dark));
+  --branch-amber: light-dark(var(--branch-amber-light), var(--branch-amber-dark));
+  --branch-amber-soft: light-dark(var(--branch-amber-soft-light), var(--branch-amber-soft-dark));
+
+  --danger: light-dark(var(--danger-light), var(--danger-dark));
+  --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
+  --success: light-dark(var(--success-light), var(--success-dark));
+  --success-soft: light-dark(var(--success-soft-light), var(--success-soft-dark));
+
+  --scrollbar-thumb: light-dark(#8b8579, #525c70);
+  --scrollbar-track: light-dark(#eae7df, #181c23);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent-primary);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--bg-canvas);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  caret-color: var(--accent-primary);
+}
+
+:where(a:any-link, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.drafting-grid {
+  background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-transition {
+  transition:
+    background-color 160ms ease-out,
+    border-color 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.sim-node-group {
+  transition: opacity 180ms ease-out;
+}
+
+.sim-edge-path {
+  transition: opacity 180ms ease-out;
+}
+
+.sim-ref-pill {
+  transition: opacity 160ms ease-out;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sim-motion {
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sim-camera-glide {
+    transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .sim-ref-pill {
+    transition:
+      transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 160ms ease-out;
+  }
+
+  .sim-ghost-enter {
+    transform-origin: 0 0;
+    animation: sim-ghost-pop 200ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .sim-commit-applied {
+    transform-origin: 0 0;
+    animation: sim-commit-pop 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .sim-pulse-ring {
+    transform-origin: 0 0;
+    animation: sim-pulse-ring 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    pointer-events: none;
+  }
+
+  .sim-edge-enter {
+    animation: sim-edge-fade 220ms ease-out backwards;
+  }
+
+  .sim-inspector-enter {
+    animation: sim-inspector-fade 160ms ease-out;
+  }
+}
+
+@keyframes sim-ghost-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sim-commit-pop {
+  from {
+    transform: scale(0.84);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes sim-pulse-ring {
+  from {
+    opacity: 0.78;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes sim-edge-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sim-inspector-fade {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --bg-canvas: Canvas;
+    --bg-surface: Canvas;
+    --bg-subtle: ButtonFace;
+    --text-primary: CanvasText;
+    --text-secondary: CanvasText;
+    --text-muted: GrayText;
+    --border-subtle: ButtonBorder;
+    --border-strong: ButtonText;
+    --accent-primary: Highlight;
+    --accent-primary-ink: HighlightText;
+    --focus-ring: Highlight;
+  }
+}
